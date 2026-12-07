@@ -1,0 +1,10 @@
+#!/bin/sh
+# AppImage giriş noktası: arayüzü başlatır. "cli" ile başlayan çağrılar komut satırına gider:
+#   ./Eqo-Legato.AppImage cli render eser.mid
+here="$(dirname "$(readlink -f "$0")")"
+export PATH="$here/usr/bin:$PATH"
+if [ "$1" = "cli" ]; then
+    shift
+    exec "$here/usr/bin/eqo-legato-cli" "$@"
+fi
+exec "$here/usr/bin/eqo-legato" "$@"

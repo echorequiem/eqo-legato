@@ -1,0 +1,12 @@
+[package]
+name = "ikon"
+description = "Eqo Legato uygulama simgesini (mor sol anahtarı) üretir: SVG, PNG boyutları ve .ico"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Ana çalışma alanından bağımsız: yalnızca simge değiştiğinde elle çalıştırılır.
+[workspace]
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png", "ico", "jpeg"] }

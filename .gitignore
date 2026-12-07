@@ -1,0 +1,17 @@
+# Derleme çıktıları
+/target
+/dist
+/out
+
+# Bize özel geliştirme bölümü (notlar, araçlar, özel test dosyaları): GitHub'a gitmez.
+/gelistirme
+
+# Masaüstü kullanımı için depo köküne kopyalanan hazır programlar
+/Eqo-Legato.exe
+/Eqo-Legato-CLI.exe
+
+# Video çıktıları (test dosyaları hariç)
+*.mp4
+*.mov
+*.webm
+!tests/fixtures/**

@@ -1,0 +1,22 @@
+[package]
+name = "legato-cli"
+description = "Eqo Legato komut satırı"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "eqo-legato-cli"
+path = "src/main.rs"
+
+[dependencies]
+legato-core.workspace = true
+legato-import.workspace = true
+legato-export.workspace = true
+legato-project.workspace = true
+legato-render.workspace = true
+
+[lints]
+workspace = true

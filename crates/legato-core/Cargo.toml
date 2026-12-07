@@ -1,0 +1,13 @@
+[package]
+name = "legato-core"
+description = "Eqo Legato veri modeli: notalar, pedal, zaman çizelgesi ve klavye düzeni"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+authors = ["Echo Masterworks"]
+
+[workspace.dependencies]
+legato-core = { path = "crates/legato-core" }
+legato-import = { path = "crates/legato-import" }
+legato-render = { path = "crates/legato-render" }
+legato-export = { path = "crates/legato-export" }
+legato-project = { path = "crates/legato-project" }
+
+# "Hata sıfır" kuralları: panik üretebilecek kısayollar yasak, her hata açıkça ele alınır.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"
+dbg_macro = "deny"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Geliştirmede bağımlılıklar optimize derlensin; önizleme debug modunda da akıcı kalır.
+[profile.dev.package."*"]
+opt-level = 2

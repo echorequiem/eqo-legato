@@ -1,0 +1,19 @@
+[package]
+name = "legato-import"
+description = "MIDI ve MusicXML (.mid, .musicxml, .xml, .mxl) içe aktarma"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+
+[dependencies]
+legato-core.workspace = true
+midly = { version = "0.5.3", default-features = false, features = ["std", "alloc"] }
+roxmltree = "0.21.2"
+thiserror = "2.0.21"
+zip = { version = "7.3.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[lints]
+workspace = true

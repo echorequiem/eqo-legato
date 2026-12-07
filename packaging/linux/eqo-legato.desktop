@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Eqo Legato
+GenericName=Piano roll video maker
+Comment=Turn MIDI and MusicXML into piano videos
+Comment[tr]=MIDI ve MusicXML dosyalarını piyano videosuna dönüştürür
+Exec=eqo-legato %f
+Icon=eqo-legato
+Terminal=false
+Categories=AudioVideo;Audio;Video;Music;
+MimeType=audio/midi;audio/x-midi;application/vnd.recordare.musicxml+xml;application/vnd.recordare.musicxml;

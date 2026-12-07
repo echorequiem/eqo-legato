@@ -1,0 +1,30 @@
+[package]
+name = "legato-app"
+description = "Eqo Legato masaüstü uygulaması"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "eqo-legato"
+path = "src/main.rs"
+
+[dependencies]
+legato-core.workspace = true
+legato-import.workspace = true
+legato-render.workspace = true
+legato-export.workspace = true
+legato-project.workspace = true
+eframe = { version = "0.37.0", default-features = false, features = ["wgpu", "default_fonts", "x11", "wayland", "clipboard"] }
+rfd = "0.18.0"
+rodio = { version = "0.23.0", default-features = false, features = ["playback", "mp3", "wav", "flac", "vorbis", "mp4"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+sys-locale = "0.3.2"
+
+[lints]
+workspace = true
+
+[build-dependencies]
+embed-resource = "3.0.12"
