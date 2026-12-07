@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Eqo Legato · Linux AppImage.
 #
-# Üretir: dist/Eqo-Legato-<sürüm>-x86_64.AppImage
+# Üretir: dist/Eqo-Legato-x86_64.AppImage (adında sürüm yok: releases/latest/download bağlantıları sabit kalsın)
 # İçinde: eqo-legato (arayüz), eqo-legato-cli ve statik bir ffmpeg (usr/bin/ffmpeg).
 #
 # Kullanım (depo kökünde, x86_64 Linux'ta):
@@ -54,7 +54,7 @@ else
     chmod +x "$tool"
 fi
 
-out="$dist/Eqo-Legato-$version-x86_64.AppImage"
+out="$dist/Eqo-Legato-x86_64.AppImage"
 # FUSE olmayan makinelerde (ör. CI) appimagetool kendini açarak çalışır.
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$tool" "$app" "$out"
 echo "Hazır: $out"

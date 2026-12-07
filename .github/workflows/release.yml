@@ -1,7 +1,8 @@
 name: Sürüm
 
 # "v1.0.0" gibi bir etiket gönderildiğinde Windows kurulumu, Windows kurulumsuz sürümü ve
-# Linux AppImage'ı derler, taslak bir GitHub sürümüne ekler. Elle de başlatılabilir.
+# Linux AppImage'ı derler, taslak bir GitHub sürümüne ekler. Sürümün açıklaması
+# docs/surum-notlari/<etiket>.md dosyasından alınır. Elle de başlatılabilir (yalnızca paketler).
 on:
   push:
     tags: ["v*"]
@@ -14,7 +15,19 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Sürüm notları yoksa uzun derlemelere hiç başlanmaz.
+  notlar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm notları var mı
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          notes="docs/surum-notlari/${GITHUB_REF_NAME}.md"
+          test -s "$notes" || { echo "::error::$notes bulunamadı: önce sürüm notlarını yazın"; exit 1; }
+
   windows:
+    needs: notlar
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +51,7 @@ jobs:
             dist/*.zip
 
   linux:
+    needs: notlar
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +74,9 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/surum-notlari
       - uses: actions/download-artifact@v4
         with:
           path: paketler
@@ -68,4 +85,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           draft: true
+          name: Eqo Legato ${{ github.ref_name }}
+          body_path: docs/surum-notlari/${{ github.ref_name }}.md
           files: paketler/*

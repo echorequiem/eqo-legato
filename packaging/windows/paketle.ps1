@@ -1,8 +1,8 @@
 ﻿# Eqo Legato · Windows sürüm paketleri.
 #
 # Üretir (dist\ klasörüne):
-#   Eqo-Legato-<sürüm>-Setup.exe          kurulum programı (Inno Setup 6 gerekir: iscc)
-#   Eqo-Legato-<sürüm>-Windows-Portable.zip  kurulumsuz sürüm: eqo-legato.exe + ffmpeg\
+#   Eqo-Legato-Setup.exe                   kurulum programı (Inno Setup 6 gerekir: iscc)
+#   Eqo-Legato-Windows-Portable.zip        kurulumsuz sürüm: eqo-legato.exe + ffmpeg\
 #
 # Kullanım (depo kökünde):
 #   powershell -ExecutionPolicy Bypass -File packaging\windows\paketle.ps1 -Ffmpeg C:\yol\ffmpeg.exe
@@ -57,7 +57,7 @@ Copy-Item "LICENSE" (Join-Path $stage "LICENSE.txt")
 Copy-Item "README.md" $stage
 
 # Kurulumsuz sürüm.
-$zip = Join-Path $dist "Eqo-Legato-$version-Windows-Portable.zip"
+$zip = Join-Path $dist "Eqo-Legato-Windows-Portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
 Write-Host "Hazır: $zip"
@@ -76,5 +76,5 @@ if ($null -eq $iscc) {
     $path = if ($iscc -is [System.Management.Automation.CommandInfo]) { $iscc.Source } else { $iscc.FullName }
     & $path "/DAppVersion=$version" "/DSourceDir=$stage" "/DOutputDir=$dist" (Join-Path $PSScriptRoot "eqo-legato.iss")
     if ($LASTEXITCODE -ne 0) { throw "kurulum programı derlenemedi" }
-    Write-Host "Hazır: $(Join-Path $dist "Eqo-Legato-$version-Setup.exe")"
+    Write-Host "Hazır: $(Join-Path $dist "Eqo-Legato-Setup.exe")"
 }
